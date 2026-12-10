@@ -125,8 +125,9 @@ selinux_names = (
     "susfs_add_sus_avd_allowed_by_type",
     "susfs_add_sus_type",
 )
+# SUSFS 2.4.0 defines these internal APIs in fs/susfs.c; BakaSU supplies extern declarations.
 selinux_supported = all(
-    has_decl(header, name) and has_decl(susfs_source, name)
+    has_decl(susfs_source, name)
     for name in selinux_names
 )
 selinux_defines = ["KSU_SUSFS_COMPAT_HAS_SELINUX_REGISTRATION"] if selinux_supported else []
